@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sponteam. — Where to after church?</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                        display: ['"Bagel Fat One"', '"Fredoka"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: {
+                            DEFAULT: '#FAF0DC',
+                            soft: '#F5E6C8',
+                            muted: 'rgba(250, 240, 220, 0.72)',
+                        },
+                        skybrand: {
+                            950: '#0F2A44',
+                            900: '#123456',
+                            800: '#133759',
+                            700: '#1E4F7A',
+                            600: '#2B6699',
+                            500: '#2E6B9E',
+                            400: '#4982B0',
+                            300: '#7CA4C4',
+                        }
+                    },
+                    animation: {
+                        'pulse-glow': 'pulseGlow 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'pop-in': 'popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 8px 28px rgba(250, 240, 220, 0.25), 0 0 0 0 rgba(250, 240, 220, 0.4)' },
+                            '50%': { boxShadow: '0 10px 32px rgba(250, 240, 220, 0.35), 0 0 0 10px rgba(250, 240, 220, 0)' },
+                        },
+                        popIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.88) translateY(12px)' },
+                            '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-3px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Bagel Fat One (chunky bubbly retro wordmark), Fredoka, & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Hide scrollbars on horizontal filter chips */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body {
+            -webkit-tap-highlight-color: transparent;
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Default Deep Sky / Night Sky Theme (matches uploaded image) */
+        html.dark body {
+            background:
+                radial-gradient(ellipse 68% 36% at 88% 82%, rgba(250, 240, 220, 0.22) 0%, rgba(124, 164, 196, 0.14) 40%, transparent 72%),
+                radial-gradient(ellipse 55% 28% at 15% 18%, rgba(124, 164, 196, 0.16) 0%, transparent 65%),
+                radial-gradient(ellipse 75% 40% at 55% 96%, rgba(124, 164, 196, 0.18) 0%, transparent 68%),
+                linear-gradient(155deg, #0F2A44 0%, #123456 32%, #1E4F7A 72%, #2B6699 100%);
+            background-attachment: fixed;
+            color: #FAF0DC;
+        }
+
+        /* Day Sky / Light Cloud Blue Theme */
+        html:not(.dark) body {
+            background:
+                radial-gradient(ellipse 70% 35% at 85% 80%, rgba(255, 252, 245, 0.65) 0%, transparent 68%),
+                radial-gradient(ellipse 60% 30% at 18% 15%, rgba(255, 255, 255, 0.55) 0%, transparent 65%),
+                linear-gradient(160deg, #5B8FB9 0%, #7CA4C4 45%, #B8D0E3 100%);
+            background-attachment: fixed;
+            color: #133759;
+        }
+
+        /* Fine nostalgic film-grain texture overlay */
+        .film-grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.085;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        html:not(.dark) .film-grain {
+            opacity: 0.055;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(15, 42, 68, 0.55);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(250, 240, 220, 0.16);
+        }
+        html:not(.dark) .glass-card {
+            background: rgba(250, 240, 220, 0.52);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(19, 55, 89, 0.14);
+        }
+
+        /* Brand Wordmark Styling */
+        .brand-wordmark {
+            font-family: 'Bagel Fat One', 'Fredoka', sans-serif;
+            letter-spacing: -0.04em;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body class="font-sans transition-colors duration-300">
+
+    <!-- Film Grain Texture Overlay -->
+    <div class="film-grain"></div>
+
+    <!-- Confetti Canvas (Overlay) -->
+    <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50 w-full h-full"></canvas>
+
+    <!-- Main Mobile-Friendly Container -->
+    <div class="relative z-10 max-w-lg mx-auto px-4 pb-24 pt-6">
+
+        <!-- Header & Brand Wordmark -->
+        <header class="flex items-center justify-between mb-6">
+            <!-- Header Action Buttons -->
+            <div class="flex items-center gap-2">
+                <!-- Sound On/Off Toggle -->
+                <button id="soundToggleBtn" aria-label="Toggle Sound Effects" title="Toggle Sound On / Off"
+                    class="glass-card w-11 h-11 rounded-2xl flex items-center justify-center text-skybrand-800 dark:text-cream hover:scale-105 active:scale-95 transition shadow-sm">
+                    <i id="soundIcon" class="fa-solid fa-volume-high text-base"></i>
+                </button>
+
+                <!-- Day Sky / Deep Sky Toggle -->
+                <button id="themeToggleBtn" aria-label="Toggle Day Sky or Deep Sky" title="Toggle Day Sky / Deep Sky"
+                    class="glass-card w-11 h-11 rounded-2xl flex items-center justify-center text-skybrand-800 dark:text-cream hover:scale-105 active:scale-95 transition shadow-sm">
+                    <i id="themeIcon" class="fa-solid fa-sun text-base"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="glass-card grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl mb-5 shadow-sm">
+            <button data-tab="spin" class="tab-btn active-tab flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-sm font-bold transition-all">
+                <i class="fa-solid fa-dharmachakra"></i>
+                <span>Spin</span>
+            </button>
+            <button data-tab="vote" class="tab-btn flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-sm font-bold transition-all">
+                <i class="fa-solid fa-fire"></i>
+                <span>Vote</span>
+            </button>
+            <button data-tab="spots" class="tab-btn flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-sm font-bold transition-all">
+                <i class="fa-solid fa-list-check"></i>
+                <span>Spots</span>
+            </button>
+        </nav>
+
+        <!-- ===================== TAB 1: SPIN THE WHEEL ===================== -->
+        <section id="tab-spin" class="space-y-4">
+
+            <!-- Quick Filters Card -->
+            <div class="glass-card rounded-3xl p-4 shadow-sm space-y-3">
+                <!-- Category / Vibe Filter -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-skybrand-800/65 dark:text-cream/60">Vibe</span>
+                        <span id="activeCountBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-skybrand-800/10 dark:bg-cream/15 text-skybrand-800 dark:text-cream">
+                            9 on wheel
+                        </span>
+                    </div>
+                    <div id="categoryFilters" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- Budget Filter -->
+                <div>
+                    <span class="block text-[11px] font-bold uppercase tracking-widest text-skybrand-800/65 dark:text-cream/60 mb-2">Budget</span>
+                    <div id="budgetFilters" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Spinning Wheel Container -->
+            <div class="glass-card rounded-3xl p-5 shadow-lg flex flex-col items-center relative overflow-hidden">
+                <!-- Wheel Pointer + Canvas Wrapper -->
+                <div class="relative w-full max-w-[330px] aspect-square flex items-center justify-center my-1">
+                    <!-- Top Pointer Triangle (Warm Cream) -->
+                    <div class="absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 drop-shadow-md">
+                        <svg width="34" height="30" viewBox="0 0 34 30" fill="none">
+                            <path d="M17 30L2.27757 4.5C1.50777 3.16667 2.47002 1.5 4.00962 1.5L29.9904 1.5C31.53 1.5 32.4922 3.16667 31.7224 4.5L17 30Z" fill="#FAF0DC" stroke="#133759" stroke-width="3" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+
+                    <!-- Responsive Wheel Canvas -->
+                    <canvas id="wheelCanvas" class="w-full h-full rounded-full drop-shadow-2xl"></canvas>
+
+                    <!-- Center Hub Badge -->
+                    <div class="absolute w-14 h-14 rounded-full bg-cream shadow-xl border-4 border-skybrand-800 flex items-center justify-center z-10 pointer-events-none">
+                        <span class="brand-wordmark text-skybrand-800 text-2xl leading-none pb-0.5">s.</span>
+                    </div>
+                </div>
+
+                <!-- Empty State Notice -->
+                <div id="emptyWheelNotice" class="hidden text-center py-3">
+                    <p class="text-sm font-bold text-skybrand-800 dark:text-cream">No spots match these filters!</p>
+                    <p class="text-xs text-skybrand-800/70 dark:text-cream/65 mt-1">Switch filters back to "All" or add a new spot.</p>
+                </div>
+
+                <!-- Big SPIN Button -->
+                <button id="spinBtn"
+                    class="mt-5 w-full py-4 rounded-2xl bg-skybrand-800 dark:bg-cream text-cream dark:text-skybrand-800 font-extrabold text-lg tracking-wider shadow-lg hover:brightness-105 active:scale-[0.98] transition-all animate-pulse-glow flex items-center justify-center gap-2.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:animate-none">
+                    <i class="fa-solid fa-play text-sm"></i>
+                    <span>SPIN THE WHEEL</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ===================== TAB 2: GROUP VOTING ===================== -->
+        <section id="tab-vote" class="hidden space-y-4">
+            <div class="glass-card rounded-3xl p-4 shadow-sm flex items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-base font-extrabold text-skybrand-800 dark:text-cream">Quick Group Vote</h2>
+                    <p class="text-xs text-skybrand-800/70 dark:text-cream/65">Pass the phone & tap +1 on your faves!</p>
+                </div>
+                <button id="resetVotesBtn" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border border-skybrand-800/20 dark:border-cream/25 text-skybrand-800 dark:text-cream hover:bg-skybrand-800/10 dark:hover:bg-cream/15 transition">
+                    <i class="fa-solid fa-rotate-left mr-1"></i> Reset
+                </button>
+            </div>
+
+            <!-- Voting List Container -->
+            <div id="voteListContainer" class="space-y-2.5">
+                <!-- Rendered dynamically -->
+            </div>
+        </section>
+
+        <!-- ===================== TAB 3: MANAGE SPOTS ===================== -->
+        <section id="tab-spots" class="hidden space-y-4">
+
+            <!-- Add New Spot Form -->
+            <div class="glass-card rounded-3xl p-4 shadow-sm">
+                <h2 class="text-base font-extrabold mb-3 flex items-center gap-2 text-skybrand-800 dark:text-cream">
+                    <span class="w-7 h-7 rounded-lg bg-skybrand-800/15 dark:bg-cream/15 text-skybrand-800 dark:text-cream flex items-center justify-center text-xs">
+                        <i class="fa-solid fa-plus"></i>
+                    </span>
+                    Add a New Spot
+                </h2>
+                <form id="addSpotForm" class="space-y-3">
+                    <input type="text" id="spotNameInput" placeholder="e.g., Frankie's, Starbucks, Banapple..." required
+                        class="w-full px-4 py-3 rounded-xl bg-white/70 dark:bg-skybrand-950/65 border border-skybrand-800/20 dark:border-cream/20 text-skybrand-900 dark:text-cream placeholder-skybrand-800/45 dark:placeholder-cream/40 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-cream/60 transition">
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <select id="spotCategoryInput"
+                            class="w-full px-3 py-3 rounded-xl bg-white/70 dark:bg-skybrand-950/65 border border-skybrand-800/20 dark:border-cream/20 text-skybrand-900 dark:text-cream text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-cream/60">
+                            <option value="Food">🍜 Food</option>
+                            <option value="Coffee">☕ Coffee</option>
+                            <option value="Chill">✨ Chill</option>
+                            <option value="Mall">🛍️ Mall</option>
+                        </select>
+
+                        <select id="spotBudgetInput"
+                            class="w-full px-3 py-3 rounded-xl bg-white/70 dark:bg-skybrand-950/65 border border-skybrand-800/20 dark:border-cream/20 text-skybrand-900 dark:text-cream text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-cream/60">
+                            <option value="Budget">₱ Budget</option>
+                            <option value="Mid" selected>₱₱ Mid</option>
+                            <option value="Splurge">₱₱₱ Splurge</option>
+                        </select>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-3 rounded-xl bg-skybrand-800 dark:bg-cream text-cream dark:text-skybrand-800 font-extrabold text-sm shadow-sm hover:brightness-105 active:scale-[0.98] transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-circle-plus"></i>
+                        Add to sponteam.
+                    </button>
+                </form>
+            </div>
+
+            <!-- Spots List Header -->
+            <div class="flex items-center justify-between px-1">
+                <h3 class="text-sm font-extrabold text-skybrand-800/85 dark:text-cream/85">
+                    All Spots (<span id="totalSpotsCount">0</span>)
+                </h3>
+                <button id="resetDefaultsBtn" class="text-xs font-bold text-skybrand-800/65 dark:text-cream/60 hover:text-skybrand-900 dark:hover:text-cream underline underline-offset-2 transition">
+                    Restore Defaults
+                </button>
+            </div>
+
+            <!-- Editable Spots List -->
+            <div id="manageSpotsContainer" class="space-y-2.5">
+                <!-- Rendered dynamically -->
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ===================== WINNER MODAL ===================== -->
+    <div id="winnerModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-skybrand-950/75 backdrop-blur-md">
+        <div class="w-full max-w-sm bg-skybrand-900 dark:bg-skybrand-950 rounded-3xl p-6 shadow-2xl border border-cream/25 text-center animate-pop-in relative overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-skybrand-400 via-cream to-skybrand-300"></div>
+
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-cream/15 border border-cream/25 flex items-center justify-center text-3xl mb-3 mt-1">
+                ✨
+            </div>
+
+            <p class="brand-wordmark text-sm tracking-tight text-cream/70">
+                sponteam. decided
+            </p>
+            <h2 id="winnerName" class="text-2xl font-extrabold mt-2 text-cream leading-tight">
+                Samgyupsalamat
+            </h2>
+
+            <div class="flex items-center justify-center gap-2 mt-3">
+                <span id="winnerCategory" class="text-xs font-bold px-3 py-1 rounded-full bg-cream/15 text-cream border border-cream/20">
+                    Food
+                </span>
+                <span id="winnerBudget" class="text-xs font-bold px-3 py-1 rounded-full bg-skybrand-600/50 text-cream border border-cream/15">
+                    ₱₱ Mid
+                </span>
+            </div>
+
+            <div id="copyFeedback" class="hidden mt-3 text-xs font-bold text-skybrand-800 bg-cream py-1.5 px-3 rounded-xl">
+                Copied! Paste it in the GC 💬
+            </div>
+
+            <div class="grid grid-cols-1 gap-2.5 mt-6">
+                <button id="goingHereBtn"
+                    class="w-full py-3.5 rounded-2xl bg-cream text-skybrand-800 font-extrabold text-sm shadow-lg active:scale-[0.98] transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-check-double"></i>
+                    <span>We're Going Here! (Copy for GC)</span>
+                </button>
+                <button id="spinAgainBtn"
+                    class="w-full py-3 rounded-2xl bg-cream/10 hover:bg-cream/20 text-cream border border-cream/20 font-bold text-sm active:scale-[0.98] transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>Spin Again</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== TOAST MESSAGE ===================== -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-cream text-skybrand-800 text-xs font-extrabold shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        Toast message
+    </div>
+
+    <script>
+        /**
+         * sponteam. App Logic
+         * Deep Sky Blue & Warm Cream nostalgic aesthetic
+         */
+
+        const STORAGE_KEY = 'sponteam_app_data_v2';
+        const THEME_KEY = 'sponteam_sky_theme';
+        const SOUND_KEY = 'sponteam_sound_enabled';
+
+        // =================== WEB AUDIO SOUND ENGINE ===================
+        const SoundEngine = {
+            ctx: null,
+            masterGain: null,
+            noiseBuffer: null,
+            enabled: true,
+            drumRollTimer: null,
+            activeNodes: [],
+
+            init() {
+                try {
+                    const saved = localStorage.getItem(SOUND_KEY);
+                    if (saved === 'false') this.enabled = false;
+                } catch (e) {}
+                this.updateUI();
+            },
+
+            unlock() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return false;
+                    this.ctx = new AudioCtx();
+                    this.masterGain = this.ctx.createGain();
+                    this.masterGain.gain.value = 0.72;
+                    this.masterGain.connect(this.ctx.destination);
+
+                    // Pre-generate 1s of white noise for snare drum roll & cymbal accents
+                    const sampleRate = this.ctx.sampleRate;
+                    this.noiseBuffer = this.ctx.createBuffer(1, sampleRate, sampleRate);
+                    const data = this.noiseBuffer.getChannelData(0);
+                    for (let i = 0; i < sampleRate; i++) {
+                        data[i] = Math.random() * 2 - 1;
+                    }
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume().catch(() => {});
+                }
+                return true;
+            },
+
+            toggle() {
+                this.enabled = !this.enabled;
+                try {
+                    localStorage.setItem(SOUND_KEY, String(this.enabled));
+                } catch (e) {}
+                this.updateUI();
+                if (!this.enabled) {
+                    this.stopAll();
+                } else {
+                    this.unlock();
+                    this.playConfirmChime();
+                }
+                return this.enabled;
+            },
+
+            updateUI() {
+                const icon = document.getElementById('soundIcon');
+                const btn = document.getElementById('soundToggleBtn');
+                if (!icon || !btn) return;
+                icon.classList.toggle('fa-volume-high', this.enabled);
+                icon.classList.toggle('fa-volume-xmark', !this.enabled);
+                btn.classList.toggle('opacity-60', !this.enabled);
+            },
+
+            trackNode(node) {
+                this.activeNodes.push(node);
+                node.onended = () => {
+                    this.activeNodes = this.activeNodes.filter(n => n !== node);
+                };
+            },
+
+            stopDrumRoll() {
+                if (this.drumRollTimer) {
+                    clearTimeout(this.drumRollTimer);
+                    this.drumRollTimer = null;
+                }
+            },
+
+            stopAll() {
+                this.stopDrumRoll();
+                this.activeNodes.forEach(n => {
+                    try { n.stop(); } catch (e) {}
+                });
+                this.activeNodes = [];
+            },
+
+            // Helper: play a clean tone with envelope
+            playTone(freq, startTime, duration, type = 'sine', volume = 0.2, freqEnd = null) {
+                if (!this.ctx || !this.masterGain) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, startTime);
+                if (freqEnd !== null) {
+                    osc.frequency.exponentialRampToValueAtTime(freqEnd, startTime + duration);
+                }
+
+                gain.gain.setValueAtTime(0.0001, startTime);
+                gain.gain.linearRampToValueAtTime(volume, startTime + 0.012);
+                gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+                osc.connect(gain);
+                gain.connect(this.masterGain);
+                osc.start(startTime);
+                osc.stop(startTime + duration + 0.02);
+                this.trackNode(osc);
+            },
+
+            // 1. Crisp, playful ascending pop/chime when tapping +1
+            playVotePop() {
+                if (!this.enabled || !this.unlock()) return;
+                const now = this.ctx.currentTime;
+                this.playTone(460, now, 0.09, 'triangle', 0.22, 690);
+                this.playTone(880, now + 0.035, 0.14, 'sine', 0.18, 1046.5);
+            },
+
+            // 2. Subtle downward tap/pop when resetting votes
+            playVoteReset() {
+                if (!this.enabled || !this.unlock()) return;
+                const now = this.ctx.currentTime;
+                this.playTone(440, now, 0.1, 'triangle', 0.16, 290);
+                this.playTone(300, now + 0.06, 0.14, 'sine', 0.14, 180);
+            },
+
+            // 3. Sparkly bonus chime when a spot takes over the #1 lead (crown)
+            playCrownLead() {
+                if (!this.enabled || !this.unlock()) return;
+                const now = this.ctx.currentTime + 0.07;
+                const notes = [659.25, 880, 1174.66, 1567.98]; // E5, A5, D6, G6 sparkle
+                notes.forEach((n, idx) => {
+                    this.playTone(n, now + idx * 0.045, 0.24, 'sine', 0.14);
+                });
+            },
+
+            // 4. Soft wooden tick synchronized with wheel slices passing the pointer
+            playWheelTick(speedFactor = 1) {
+                if (!this.enabled || !this.unlock()) return;
+                const now = this.ctx.currentTime;
+                const pitch = 720 + Math.min(280, speedFactor * 160);
+                this.playTone(pitch, now, 0.045, 'triangle', 0.13, 260);
+            },
+
+            // 5. Rhythmic snare-style drum roll + low tom build-up matching spin duration
+            startDrumRoll(durationMs = 4200) {
+                this.stopDrumRoll();
+                if (!this.enabled || !this.unlock()) return;
+                const startPerf = performance.now();
+
+                const hit = () => {
+                    if (!this.enabled || !this.ctx) {
+                        this.stopDrumRoll();
+                        return;
+                    }
+                    const elapsed = performance.now() - startPerf;
+                    const progress = Math.min(elapsed / durationMs, 1);
+                    if (progress >= 0.98) {
+                        this.stopDrumRoll();
+                        return;
+                    }
+
+                    const now = this.ctx.currentTime;
+                    const intensity = 0.28 + 0.72 * Math.pow(progress, 1.3);
+
+                    // Filtered white noise snare burst
+                    if (this.noiseBuffer) {
+                        const src = this.ctx.createBufferSource();
+                        src.buffer = this.noiseBuffer;
+
+                        const filter = this.ctx.createBiquadFilter();
+                        filter.type = 'bandpass';
+                        filter.frequency.setValueAtTime(1600 + progress * 900, now);
+                        filter.Q.value = 1.4;
+
+                        const gain = this.ctx.createGain();
+                        const vol = 0.14 * intensity;
+                        gain.gain.setValueAtTime(vol, now);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+
+                        src.connect(filter);
+                        filter.connect(gain);
+                        gain.connect(this.masterGain);
+                        src.start(now);
+                        src.stop(now + 0.07);
+                        this.trackNode(src);
+                    }
+
+                    // Subtle low tom pulse for warm rhythm
+                    this.playTone(115 + progress * 25, now, 0.07, 'sine', 0.1 * intensity, 72);
+
+                    // Gradually speed up roll hits as the build-up intensifies
+                    const intervalMs = Math.max(48, 128 - progress * 76);
+                    this.drumRollTimer = setTimeout(hit, intervalMs);
+                };
+
+                hit();
+            },
+
+            // 6. Celebratory fanfare (major chord arpeggio + sparkle + cymbal pop)
+            playCelebrationFanfare() {
+                this.stopDrumRoll();
+                if (!this.enabled || !this.unlock()) return;
+                const now = this.ctx.currentTime;
+
+                // Soft celebratory cymbal wash
+                if (this.noiseBuffer) {
+                    const src = this.ctx.createBufferSource();
+                    src.buffer = this.noiseBuffer;
+                    const hp = this.ctx.createBiquadFilter();
+                    hp.type = 'highpass';
+                    hp.frequency.value = 4200;
+                    const gain = this.ctx.createGain();
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+                    src.connect(hp);
+                    hp.connect(gain);
+                    gain.connect(this.masterGain);
+                    src.start(now);
+                    src.stop(now + 0.95);
+                    this.trackNode(src);
+                }
+
+                // Bright C Major 9 arpeggio fanfare
+                const melody = [
+                    { f: 523.25, t: 0.00, d: 0.28, v: 0.22 }, // C5
+                    { f: 659.25, t: 0.09, d: 0.28, v: 0.22 }, // E5
+                    { f: 783.99, t: 0.18, d: 0.32, v: 0.24 }, // G5
+                    { f: 1046.50, t: 0.29, d: 0.72, v: 0.28 }, // C6
+                ];
+                melody.forEach(n => {
+                    this.playTone(n.f, now + n.t, n.d, 'triangle', n.v);
+                    this.playTone(n.f * 0.5, now + n.t, n.d, 'sine', n.v * 0.55);
+                });
+
+                // Warm sustained final chord
+                [523.25, 659.25, 783.99, 987.77, 1318.51].forEach(freq => {
+                    this.playTone(freq, now + 0.29, 0.85, 'sine', 0.1);
+                });
+
+                // Shimmering sparkle tail
+                [1567.98, 2093.00, 2637.02].forEach((freq, i) => {
+                    this.playTone(freq, now + 0.42 + i * 0.06, 0.28, 'sine', 0.08);
+                });
+            },
+
+            // 7. Gentle confirmation chime for "We're Going Here! (Copy for GC)"
+            playConfirmChime() {
+                if (!this.enabled || !this.unlock()) return;
+                const now = this.ctx.currentTime;
+                this.playTone(587.33, now, 0.16, 'sine', 0.18);        // D5
+                this.playTone(880.00, now + 0.08, 0.24, 'triangle', 0.18); // A5
+            }
+        };
+
+        // Unlock AudioContext on first user interaction
+        ['pointerdown', 'keydown'].forEach(evt => {
+            document.addEventListener(evt, () => SoundEngine.unlock(), { once: true, passive: true });
+        });
+
+        document.getElementById('soundToggleBtn').addEventListener('click', () => {
+            const on = SoundEngine.toggle();
+            showToast(on ? 'Sound effects on 🔊' : 'Sound effects muted 🔇');
+        });
+
+        // Default Starter Spots
+        const DEFAULT_SPOTS = [
+            { id: '1', name: 'Samgyupsalamat', category: 'Food', budget: 'Mid', enabled: true, votes: 0 },
+            { id: '2', name: 'Jollibee / McDo', category: 'Food', budget: 'Budget', enabled: true, votes: 0 },
+            { id: '3', name: 'Coffee Shop Run', category: 'Coffee', budget: 'Mid', enabled: true, votes: 0 },
+            { id: '4', name: 'Mang Inasal', category: 'Food', budget: 'Budget', enabled: true, votes: 0 },
+            { id: '5', name: 'Buffet / Vikings', category: 'Food', budget: 'Splurge', enabled: true, votes: 0 },
+            { id: '6', name: 'Matcha / Milk Tea', category: 'Coffee', budget: 'Budget', enabled: true, votes: 0 },
+            { id: '7', name: 'Mall & Arcade', category: 'Mall', budget: 'Mid', enabled: true, votes: 0 },
+            { id: '8', name: 'Ramen / Marugame', category: 'Food', budget: 'Mid', enabled: true, votes: 0 },
+            { id: '9', name: 'Park / Tambay', category: 'Chill', budget: 'Budget', enabled: true, votes: 0 },
+        ];
+
+        const CATEGORIES = ['All', 'Coffee', 'Food', 'Chill', 'Mall'];
+        const BUDGETS = [
+            { key: 'All', label: 'All' },
+            { key: 'Budget', label: '₱' },
+            { key: 'Mid', label: '₱₱' },
+            { key: 'Splurge', label: '₱₱₱' },
+        ];
+
+        // Harmonious sky blue & warm cream wheel palette
+        const WHEEL_COLORS = [
+            '#133759', // Deep Navy
+            '#FAF0DC', // Warm Cream
+            '#1D4E7A', // Ocean Blue
+            '#7CA4C4', // Dusty Cloud Blue
+            '#2E6B9E', // Mid Sky Blue
+            '#4982B0', // Steel Blue
+        ];
+
+        // App State
+        let state = {
+            spots: [],
+            categoryFilter: 'All',
+            budgetFilter: 'All',
+            currentAngle: 0,
+            isSpinning: false,
+            lastWinner: null
+        };
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        state.spots = parsed;
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.warn('Could not load saved spots:', e);
+            }
+            state.spots = JSON.parse(JSON.stringify(DEFAULT_SPOTS));
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state.spots));
+            } catch (e) {
+                console.warn('Could not save spots:', e);
+            }
+        }
+
+        function getBudgetLabel(budget) {
+            if (budget === 'Budget') return '₱ Budget';
+            if (budget === 'Mid') return '₱₱ Mid';
+            if (budget === 'Splurge') return '₱₱₱ Splurge';
+            return budget;
+        }
+
+        function getCategoryEmoji(cat) {
+            const map = {
+                'Coffee': '☕',
+                'Food': '🍜',
+                'Chill': '✨',
+                'Mall': '🛍️'
+            };
+            return map[cat] || '📍';
+        }
+
+        function getFilteredSpots() {
+            return state.spots.filter(s => {
+                if (!s.enabled) return false;
+                if (state.categoryFilter !== 'All' && s.category !== state.categoryFilter) return false;
+                if (state.budgetFilter !== 'All' && s.budget !== state.budgetFilter) return false;
+                return true;
+            });
+        }
+
+        // Toast Helper
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2200);
+        }
+
+        // =================== DAY SKY / DEEP SKY THEME ===================
+        function initTheme() {
+            const saved = localStorage.getItem(THEME_KEY);
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            if (saved === 'light') {
+                html.classList.remove('dark');
+                icon.classList.replace('fa-sun', 'fa-moon');
+            } else {
+                // Default to Deep Sky matching the uploaded image
+                html.classList.add('dark');
+                icon.classList.replace('fa-moon', 'fa-sun');
+            }
+        }
+
+        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            const isDark = html.classList.toggle('dark');
+            localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+            icon.classList.toggle('fa-sun', isDark);
+            icon.classList.toggle('fa-moon', !isDark);
+            showToast(isDark ? 'Deep Sky mode 🌌' : 'Day Sky mode ☁️');
+            drawWheel();
+        });
+
+        // =================== TABS ===================
+        function updateTabStyles() {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.classList.contains('active-tab')) {
+                    btn.className = 'tab-btn active-tab flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-sm font-extrabold transition-all bg-skybrand-800 dark:bg-cream text-cream dark:text-skybrand-800 shadow-sm';
+                } else {
+                    btn.className = 'tab-btn flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-sm font-bold transition-all text-skybrand-800/70 dark:text-cream/70 hover:text-skybrand-900 dark:hover:text-cream';
+                }
+            });
+        }
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.dataset.tab;
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active-tab'));
+                btn.classList.add('active-tab');
+                updateTabStyles();
+
+                document.getElementById('tab-spin').classList.toggle('hidden', target !== 'spin');
+                document.getElementById('tab-vote').classList.toggle('hidden', target !== 'vote');
+                document.getElementById('tab-spots').classList.toggle('hidden', target !== 'spots');
+
+                if (target === 'spin') {
+                    resizeWheelCanvas();
+                    drawWheel();
+                } else if (target === 'vote') {
+                    renderVoteList();
+                } else if (target === 'spots') {
+                    renderManageSpots();
+                }
+            });
+        });
+
+        // =================== FILTERS ===================
+        function renderFilters() {
+            const catContainer = document.getElementById('categoryFilters');
+            catContainer.innerHTML = '';
+            CATEGORIES.forEach(cat => {
+                const active = state.categoryFilter === cat;
+                const btn = document.createElement('button');
+                btn.className = `shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all border ${
+                    active
+                        ? 'bg-skybrand-800 dark:bg-cream text-cream dark:text-skybrand-800 border-skybrand-800 dark:border-cream shadow-sm'
+                        : 'bg-transparent text-skybrand-800/85 dark:text-cream/80 border-skybrand-800/25 dark:border-cream/25 hover:border-skybrand-800/60 dark:hover:border-cream/60'
+                }`;
+                btn.textContent = cat === 'All' ? 'All' : `${getCategoryEmoji(cat)} ${cat}`;
+                btn.addEventListener('click', () => {
+                    state.categoryFilter = cat;
+                    renderFilters();
+                    drawWheel();
+                });
+                catContainer.appendChild(btn);
+            });
+
+            const budContainer = document.getElementById('budgetFilters');
+            budContainer.innerHTML = '';
+            BUDGETS.forEach(b => {
+                const active = state.budgetFilter === b.key;
+                const btn = document.createElement('button');
+                btn.className = `shrink-0 px-4 py-1.5 rounded-full text-xs font-bold transition-all border ${
+                    active
+                        ? 'bg-skybrand-800 dark:bg-cream text-cream dark:text-skybrand-800 border-skybrand-800 dark:border-cream shadow-sm'
+                        : 'bg-transparent text-skybrand-800/85 dark:text-cream/80 border-skybrand-800/25 dark:border-cream/25 hover:border-skybrand-800/60 dark:hover:border-cream/60'
+                }`;
+                btn.textContent = b.label;
+                btn.addEventListener('click', () => {
+                    state.budgetFilter = b.key;
+                    renderFilters();
+                    drawWheel();
+                });
+                budContainer.appendChild(btn);
+            });
+
+            const filteredCount = getFilteredSpots().length;
+            document.getElementById('activeCountBadge').textContent = `${filteredCount} on wheel`;
+            document.getElementById('emptyWheelNotice').classList.toggle('hidden', filteredCount > 0);
+            document.getElementById('spinBtn').disabled = filteredCount === 0 || state.isSpinning;
+        }
+
+        // =================== SPINNING WHEEL CANVAS ===================
+        const wheelCanvas = document.getElementById('wheelCanvas');
+        const wheelCtx = wheelCanvas.getContext('2d');
+
+        function resizeWheelCanvas() {
+            const rect = wheelCanvas.parentElement.getBoundingClientRect();
+            const size = Math.max(220, Math.min(rect.width, 330));
+            const dpr = window.devicePixelRatio || 1;
+            wheelCanvas.width = size * dpr;
+            wheelCanvas.height = size * dpr;
+            wheelCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawWheel() {
+            const dpr = window.devicePixelRatio || 1;
+            const size = wheelCanvas.width / dpr;
+            const center = size / 2;
+            const radius = center - 8;
+            const spots = getFilteredSpots();
+
+            wheelCtx.clearRect(0, 0, size, size);
+
+            if (spots.length === 0) {
+                wheelCtx.beginPath();
+                wheelCtx.arc(center, center, radius, 0, Math.PI * 2);
+                wheelCtx.fillStyle = 'rgba(19, 55, 89, 0.35)';
+                wheelCtx.fill();
+                wheelCtx.lineWidth = 4;
+                wheelCtx.strokeStyle = 'rgba(250, 240, 220, 0.3)';
+                wheelCtx.stroke();
+                return;
+            }
+
+            const sliceAngle = (Math.PI * 2) / spots.length;
+
+            spots.forEach((spot, i) => {
+                const startAngle = state.currentAngle + i * sliceAngle;
+                const endAngle = startAngle + sliceAngle;
+                const color = WHEEL_COLORS[i % WHEEL_COLORS.length];
+
+                // Slice fill
+                wheelCtx.beginPath();
+                wheelCtx.moveTo(center, center);
+                wheelCtx.arc(center, center, radius, startAngle, endAngle);
+                wheelCtx.closePath();
+                wheelCtx.fillStyle = color;
+                wheelCtx.fill();
+
+                // Slice divider
+                wheelCtx.lineWidth = 2;
+                wheelCtx.strokeStyle = 'rgba(250, 240, 220, 0.35)';
+                wheelCtx.stroke();
+
+                // Label text
+                wheelCtx.save();
+                wheelCtx.translate(center, center);
+                wheelCtx.rotate(startAngle + sliceAngle / 2);
+                wheelCtx.textAlign = 'right';
+                wheelCtx.textBaseline = 'middle';
+
+                // High contrast: dark navy on cream/dusty-blue slices, cream on dark blues
+                const isLightSlice = ['#FAF0DC', '#7CA4C4'].includes(color);
+                wheelCtx.fillStyle = isLightSlice ? '#133759' : '#FAF0DC';
+
+                const fontSize = spots.length > 10 ? 11 : spots.length > 7 ? 12.5 : 13.5;
+                wheelCtx.font = `700 ${fontSize}px "Plus Jakarta Sans", sans-serif`;
+
+                let displayText = spot.name;
+                if (displayText.length > 17) {
+                    displayText = displayText.slice(0, 15) + '…';
+                }
+                wheelCtx.fillText(displayText, radius - 16, 0);
+                wheelCtx.restore();
+            });
+
+            // Outer cream ring
+            wheelCtx.beginPath();
+            wheelCtx.arc(center, center, radius, 0, Math.PI * 2);
+            wheelCtx.lineWidth = 5;
+            wheelCtx.strokeStyle = '#FAF0DC';
+            wheelCtx.stroke();
+        }
+
+        function spinWheel() {
+            const spots = getFilteredSpots();
+            if (spots.length === 0 || state.isSpinning) return;
+
+            SoundEngine.stopAll();
+            SoundEngine.unlock();
+
+            state.isSpinning = true;
+            document.getElementById('spinBtn').disabled = true;
+
+            const spinDuration = 4200;
+            const extraRotations = 6 + Math.random() * 4;
+            const targetDelta = extraRotations * Math.PI * 2;
+            const startAngle = state.currentAngle;
+            const startTime = performance.now();
+            const sliceAngle = (Math.PI * 2) / spots.length;
+            let lastSliceIdx = -1;
+
+            SoundEngine.startDrumRoll(spinDuration);
+
+            function easeOutQuart(t) {
+                return 1 - Math.pow(1 - t, 4);
+            }
+
+            function animateSpin(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / spinDuration, 1);
+                state.currentAngle = startAngle + targetDelta * easeOutQuart(progress);
+                drawWheel();
+
+                // Synchronized wooden tick when a slice crosses the top pointer
+                const pointerAngle = -Math.PI / 2;
+                let normalized = (pointerAngle - state.currentAngle) % (Math.PI * 2);
+                if (normalized < 0) normalized += Math.PI * 2;
+                const currentSliceIdx = Math.floor(normalized / sliceAngle) % spots.length;
+                if (currentSliceIdx !== lastSliceIdx) {
+                    if (lastSliceIdx !== -1) {
+                        SoundEngine.playWheelTick(1 - progress);
+                    }
+                    lastSliceIdx = currentSliceIdx;
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(animateSpin);
+                } else {
+                    state.isSpinning = false;
+                    document.getElementById('spinBtn').disabled = false;
+
+                    const winner = spots[currentSliceIdx];
+                    state.lastWinner = winner;
+                    showWinnerModal(winner);
+                    launchConfetti();
+                    SoundEngine.playCelebrationFanfare();
+                }
+            }
+
+            requestAnimationFrame(animateSpin);
+        }
+
+        document.getElementById('spinBtn').addEventListener('click', spinWheel);
+
+        // =================== WINNER MODAL ===================
+        const winnerModal = document.getElementById('winnerModal');
+
+        function showWinnerModal(spot) {
+            document.getElementById('winnerName').textContent = spot.name;
+            document.getElementById('winnerCategory').textContent = `${getCategoryEmoji(spot.category)} ${spot.category}`;
+            document.getElementById('winnerBudget').textContent = getBudgetLabel(spot.budget);
+            document.getElementById('copyFeedback').classList.add('hidden');
+            winnerModal.classList.remove('hidden');
+            winnerModal.classList.add('flex');
+        }
+
+        function closeWinnerModal() {
+            winnerModal.classList.add('hidden');
+            winnerModal.classList.remove('flex');
+        }
+
+        document.getElementById('spinAgainBtn').addEventListener('click', () => {
+            closeWinnerModal();
+            setTimeout(spinWheel, 200);
+        });
+
+        document.getElementById('goingHereBtn').addEventListener('click', () => {
+            if (!state.lastWinner) return;
+            const text = `sponteam. has decided! ✨ After church, we're going to: ${state.lastWinner.name} (${state.lastWinner.category} • ${getBudgetLabel(state.lastWinner.budget)})!`;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            SoundEngine.playConfirmChime();
+            document.getElementById('copyFeedback').classList.remove('hidden');
+            showToast('Copied for the GC! See you there');
+        });
+
+        winnerModal.addEventListener('click', (e) => {
+            if (e.target === winnerModal) closeWinnerModal();
+        });
+
+        // =================== CONFETTI (CREAM / BLUE / GOLD) ===================
+        const confettiCanvas = document.getElementById('confettiCanvas');
+        const cCtx = confettiCanvas.getContext('2d');
+        let confettiParticles = [];
+        let confettiRunning = false;
+
+        function launchConfetti() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+            confettiParticles = [];
+
+            const colors = ['#FAF0DC', '#F5E6C8', '#7CA4C4', '#4982B0', '#2E6B9E', '#E8C56E'];
+            for (let i = 0; i < 110; i++) {
+                confettiParticles.push({
+                    x: window.innerWidth / 2,
+                    y: window.innerHeight * 0.42,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: (Math.random() - 0.85) * 15,
+                    size: Math.random() * 8 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 12,
+                    alpha: 1
+                });
+            }
+
+            if (!confettiRunning) {
+                confettiRunning = true;
+                requestAnimationFrame(updateConfetti);
+            }
+        }
+
+        function updateConfetti() {
+            cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiParticles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.35;
+                p.rotation += p.rotSpeed;
+                p.alpha -= 0.011;
+
+                cCtx.save();
+                cCtx.globalAlpha = Math.max(0, p.alpha);
+                cCtx.translate(p.x, p.y);
+                cCtx.rotate((p.rotation * Math.PI) / 180);
+                cCtx.fillStyle = p.color;
+                cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+                cCtx.restore();
+            });
+
+            confettiParticles = confettiParticles.filter(p => p.alpha > 0 && p.y < window.innerHeight + 40);
+            if (confettiParticles.length > 0) {
+                requestAnimationFrame(updateConfetti);
+            } else {
+                confettiRunning = false;
+                cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            }
+        }
+
+        // =================== GROUP VOTING TAB ===================
+        function renderVoteList() {
+            const container = document.getElementById('voteListContainer');
+            const activeSpots = [...state.spots].filter(s => s.enabled);
+            activeSpots.sort((a, b) => (b.votes || 0) - (a.votes || 0));
+
+            const maxVotes = Math.max(0, ...activeSpots.map(s => s.votes || 0));
+            container.innerHTML = '';
+
+            if (activeSpots.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-sm text-skybrand-800/70 dark:text-cream/65 font-semibold">No active spots. Turn some on in the Spots tab!</div>`;
+                return;
+            }
+
+            activeSpots.forEach(spot => {
+                const isLeader = maxVotes > 0 && (spot.votes || 0) === maxVotes;
+                const card = document.createElement('div');
+                card.className = `glass-card flex items-center justify-between gap-3 p-3.5 rounded-2xl transition-all shadow-sm ${
+                    isLeader ? 'ring-2 ring-cream/80' : ''
+                }`;
+
+                card.innerHTML = `
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-1.5">
+                            ${isLeader ? '<i class="fa-solid fa-crown text-xs text-amber-300" title="Current Leader"></i>' : ''}
+                            <p class="font-bold text-sm truncate text-skybrand-800 dark:text-cream">${spot.name}</p>
+                        </div>
+                        <p class="text-[11px] font-semibold text-skybrand-800/65 dark:text-cream/60 mt-0.5">
+                            ${getCategoryEmoji(spot.category)} ${spot.category} • ${getBudgetLabel(spot.budget)}
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2.5 shrink-0">
+                        <span class="min-w-[2rem] text-center font-extrabold text-base text-skybrand-800 dark:text-cream">
+                            ${spot.votes || 0}
+                        </span>
+                        <button class="upvote-btn px-3.5 py-2 rounded-xl bg-skybrand-800 dark:bg-cream text-cream dark:text-skybrand-800 font-extrabold text-xs active:scale-90 transition shadow-sm">
+                            +1
+                        </button>
+                    </div>
+                `;
+
+                card.querySelector('.upvote-btn').addEventListener('click', () => {
+                    const prevActive = state.spots.filter(s => s.enabled);
+                    const prevMax = Math.max(0, ...prevActive.map(s => s.votes || 0));
+                    const prevLeader = prevMax > 0 ? prevActive.find(s => (s.votes || 0) === prevMax) : null;
+
+                    spot.votes = (spot.votes || 0) + 1;
+
+                    const newMax = Math.max(0, ...prevActive.map(s => s.votes || 0));
+                    const becameSoleLeader = (spot.votes === newMax) && (!prevLeader || prevLeader.id !== spot.id);
+
+                    SoundEngine.playVotePop();
+                    if (becameSoleLeader) {
+                        SoundEngine.playCrownLead();
+                    }
+
+                    saveState();
+                    renderVoteList();
+                });
+
+                container.appendChild(card);
+            });
+        }
+
+        document.getElementById('resetVotesBtn').addEventListener('click', () => {
+            state.spots.forEach(s => s.votes = 0);
+            SoundEngine.playVoteReset();
+            saveState();
+            renderVoteList();
+            showToast('Votes reset to 0!');
+        });
+
+        // =================== MANAGE SPOTS TAB ===================
+        function renderManageSpots() {
+            const container = document.getElementById('manageSpotsContainer');
+            document.getElementById('totalSpotsCount').textContent = state.spots.length;
+            container.innerHTML = '';
+
+            state.spots.forEach(spot => {
+                const row = document.createElement('div');
+                row.className = `glass-card flex items-center justify-between gap-3 p-3.5 rounded-2xl shadow-sm transition ${
+                    spot.enabled ? '' : 'opacity-50'
+                }`;
+
+                row.innerHTML = `
+                    <button class="toggle-spot-btn shrink-0 w-7 h-7 rounded-lg flex items-center justify-center border transition ${
+                        spot.enabled
+                            ? 'bg-skybrand-800 dark:bg-cream border-skybrand-800 dark:border-cream text-cream dark:text-skybrand-800'
+                            : 'bg-transparent border-skybrand-800/35 dark:border-cream/35 text-transparent'
+                    }" title="Toggle on/off for wheel">
+                        <i class="fa-solid fa-check text-xs"></i>
+                    </button>
+                    <div class="min-w-0 flex-1">
+                        <p class="font-bold text-sm truncate text-skybrand-800 dark:text-cream ${spot.enabled ? '' : 'line-through'}">${spot.name}</p>
+                        <p class="text-[11px] font-semibold text-skybrand-800/65 dark:text-cream/60">
+                            ${getCategoryEmoji(spot.category)} ${spot.category} • ${getBudgetLabel(spot.budget)}
+                        </p>
+                    </div>
+                    <button class="delete-spot-btn shrink-0 w-8 h-8 rounded-lg text-skybrand-800/60 dark:text-cream/55 hover:bg-cream/15 hover:text-skybrand-900 dark:hover:text-cream transition flex items-center justify-center" title="Delete spot">
+                        <i class="fa-solid fa-trash-can text-sm"></i>
+                    </button>
+                `;
+
+                row.querySelector('.toggle-spot-btn').addEventListener('click', () => {
+                    spot.enabled = !spot.enabled;
+                    saveState();
+                    renderManageSpots();
+                    renderFilters();
+                    drawWheel();
+                });
+
+                row.querySelector('.delete-spot-btn').addEventListener('click', () => {
+                    state.spots = state.spots.filter(s => s.id !== spot.id);
+                    saveState();
+                    renderManageSpots();
+                    renderFilters();
+                    drawWheel();
+                    showToast(`Removed "${spot.name}"`);
+                });
+
+                container.appendChild(row);
+            });
+        }
+
+        document.getElementById('addSpotForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameInput = document.getElementById('spotNameInput');
+            const name = nameInput.value.trim();
+            if (!name) return;
+
+            const category = document.getElementById('spotCategoryInput').value;
+            const budget = document.getElementById('spotBudgetInput').value;
+
+            state.spots.unshift({
+                id: Date.now().toString(),
+                name,
+                category,
+                budget,
+                enabled: true,
+                votes: 0
+            });
+
+            nameInput.value = '';
+            saveState();
+            renderManageSpots();
+            renderFilters();
+            drawWheel();
+            showToast(`Added "${name}" to sponteam.`);
+        });
+
+        document.getElementById('resetDefaultsBtn').addEventListener('click', () => {
+            state.spots = JSON.parse(JSON.stringify(DEFAULT_SPOTS));
+            state.categoryFilter = 'All';
+            state.budgetFilter = 'All';
+            saveState();
+            renderManageSpots();
+            renderFilters();
+            drawWheel();
+            showToast('Restored default starter spots!');
+        });
+
+        // =================== INIT ===================
+        window.addEventListener('resize', () => {
+            resizeWheelCanvas();
+            drawWheel();
+        });
+
+        window.onload = function () {
+            initTheme();
+            SoundEngine.init();
+            loadState();
+            updateTabStyles();
+            renderFilters();
+            resizeWheelCanvas();
+            drawWheel();
+        };
+    </script>
+</body>
+</html>
